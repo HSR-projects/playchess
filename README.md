@@ -1,88 +1,150 @@
-# [playchess.hsrprojects.org](https://playchess.hsrprojects.org)
+# ♟️ Playchess (Open Source Privacy-Respecting Chess Platform)
 
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/lichess/localized.svg)](https://crowdin.com/project/lichess)
-[![Mastodon](https://img.shields.io/mastodon/follow/109298525492334687?domain=mastodon.online)](https://mastodon.online/@lichess)
-[![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff)](https://bsky.app/profile/playchess.hsrprojects.org)
-[![Discord](https://img.shields.io/discord/280713822073913354?label=Discord&logo=discord&style=flat)](https://discord.gg/lichess)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lichess-org/lila)
+**Playchess** is a concept for a modern, open-source online chess platform focused on **privacy, transparency, and user freedom**.  
+It is designed as an alternative to data-heavy chess websites, prioritizing **no tracking, no ads, and community control**.
 
-<img src="https://raw.githubusercontent.com/lichess-org/lila/master/public/images/home-bicolor.png" alt="Lichess homepage" title="Lichess comes with light and dark theme, this screenshot shows both." />
+---
 
-Lila (li[chess in sca]la) is a free online chess game server focused on [realtime](https://playchess.hsrprojects.org/games) gameplay and ease of use.
+## 🌍 Vision
 
-It features a [search engine](https://playchess.hsrprojects.org/games/search),
-[computer analysis](https://playchess.hsrprojects.org/ief49lif) distributed with [fishnet](https://github.com/lichess-org/fishnet),
-[tournaments](https://playchess.hsrprojects.org/tournament),
-[simuls](https://playchess.hsrprojects.org/simul),
-[forums](https://playchess.hsrprojects.org/forum),
-[teams](https://playchess.hsrprojects.org/team),
-[tactic trainer](https://playchess.hsrprojects.org/training),
-a [mobile app](https://playchess.hsrprojects.org/app),
-and a [shared analysis board](https://playchess.hsrprojects.org/study).
-The UI is available in more than [140 languages](https://crowdin.com/project/lichess) thanks to the community.
+Playchess aims to provide a chess experience that is:
 
-Lichess is written in [Scala 3](https://www.scala-lang.org/),
-and relies on a modified [Play 2.8](https://www.playframework.com/) framework.
-[scalatags](https://com-lihaoyi.github.io/scalatags/) is used for templating.
-Pure chess logic is contained in the [scalachess](https://github.com/lichess-org/scalachess) submodule.
-The server is fully asynchronous, making heavy use of Scala Futures and [Akka streams](https://akka.io).
-WebSocket connections are handled by a [separate server](https://github.com/lichess-org/lila-ws) that communicates using [redis](https://redis.io/).
-Lichess talks to [Stockfish](https://stockfishchess.org/) deployed in an [AI cluster](https://github.com/lichess-org/fishnet) of donated servers.
-It uses [MongoDB](https://www.mongodb.com) to store more than 12 billion games, which are indexed by [elasticsearch](https://github.com/elastic/elasticsearch).
-HTTP requests and WebSocket connections can be proxied by [nginx](https://nginx.org).
-The web client is written in [TypeScript](https://www.typescriptlang.org/) and [snabbdom](https://github.com/snabbdom/snabbdom), using [Sass](https://sass-lang.com/) to generate CSS.
-All rated games are published in a [free PGN database](https://database.playchess.hsrprojects.org).
-Browser testing done with [Browserstack](https://www.browserstack.com).
-Proxy detection done with [IP2Proxy database](https://www.ip2location.com/database/ip2proxy).
-Please help us [translate Lichess with Crowdin](https://crowdin.com/project/lichess).
+- 🟢 Fully open-source
+- 🔒 Privacy-first (no user tracking or profiling)
+- 🚫 Ad-free forever
+- ⚡ Fast and lightweight
+- 🧠 Powered by open chess engines (like Stockfish)
+- 🌐 Accessible from any device via browser
 
-See [playchess.hsrprojects.org/source](https://playchess.hsrprojects.org/source) for a list of repositories.
+---
 
-[Join us on Discord](https://discord.gg/lichess) for more info.
-Use [GitHub issues](https://github.com/lichess-org/lila/issues) for bug reports and feature requests.
+## 🔑 Core Principles
 
-## Installation
+### 1. Privacy by Design
+- No personal data harvesting
+- No third-party trackers
+- No behavioral profiling
+- Optional anonymous play (no account required)
 
-```
-./lila.sh # thin wrapper around sbt
-run
-```
+### 2. Open Source Forever
+- Entire codebase publicly available
+- Community contributions encouraged
+- Transparent development process
+- Forkable and self-hostable
 
-The Wiki describes [how to setup a development environment](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding).
+### 3. Free for Everyone
+- No paywalls
+- No premium-only features
+- No ads or sponsored content
+- Donations optional for hosting support
 
-## HTTP API
+---
 
-Feel free to use the [Lichess API](https://playchess.hsrprojects.org/api) in your applications and websites.
+## ♟️ Features
 
-## Supported browsers
+### 🎮 Chess Gameplay
+- Real-time online matches
+- Correspondence chess
+- Rated and casual games
+- Chess variants support (optional)
 
-| Name              | Version | Notes                      |
-| ----------------- | ------- | -------------------------- |
-| Firefox           | 115+    | Full support (recommended) |
-| Chromium / Chrome | 112+    | Full support               |
-| Edge              | 109+    | Full support               |
-| Opera             | 91+     | Reasonable support         |
-| Safari            | 13.1+   | Reasonable support         |
+### 🧩 Learning Tools
+- Puzzle training system
+- Game analysis with Stockfish
+- Opening explorer
+- Study boards
 
-Older browsers will not work.
-For your own sake, please upgrade. Security and performance, think about it!
+### 👥 Community
+- Public tournaments
+- Friend challenges
+- Team-based events
+- Minimal, optional chat system
 
-## License
+---
 
-Lila is licensed under the GNU Affero General Public License 3 or any later
-version at your choice. See [copying](https://github.com/lichess-org/lila/blob/master/COPYING.md) for
-details.
+## 🛠️ Technology (Suggested Stack)
 
-## Production architecture (as of July 2022)
+- **Frontend:** React / Svelte / Next.js
+- **Backend:** Node.js or Rust (for performance)
+- **Engine:** Stockfish (open-source chess engine)
+- **Realtime:** WebSockets
+- **Database:** PostgreSQL (optional user accounts)
+- **Hosting:** Self-hostable Docker setup
 
-![Lichess production server architecture diagram](https://raw.githubusercontent.com/lichess-org/lila/master/public/images/architecture.png)
+---
 
-## Credits
+## 🔐 Privacy Model
 
-See [playchess.hsrprojects.org/thanks](https://playchess.hsrprojects.org/thanks) and the contributors here:
+Playchess is designed to avoid modern tracking systems:
 
-[![GitHub contributors](https://contrib.rocks/image?repo=lichess-org/lila)](https://github.com/lichess-org/lila/graphs/contributors)
+| Feature | Status |
+|--------|--------|
+| Cookies tracking | ❌ None (or minimal session-only) |
+| Analytics | ❌ Disabled |
+| Ads | ❌ None |
+| Account required | ⚪ Optional |
+| Data selling | ❌ Never |
 
-## Competence development program
+---
 
-Lichess would like to support its contributors in their competence development by covering costs of relevant training materials and activities. This is a small way to further empower contributors who have given their time to Lichess and to enable or improve additional contributions to Lichess in the future. For more information, including how to apply, check [Competence Development for Lichess contributors](https://playchess.hsrprojects.org/page/competence-development).
+## ⚖️ Comparison (Conceptual)
+
+| Feature | Playchess | Commercial chess sites |
+|--------|----------|------------------------|
+| Ads | ❌ No | ✅ Yes |
+| Open source | ✅ Yes | ❌ No |
+| Privacy tracking | ❌ None | ✅ Often present |
+| Paywalls | ❌ None | ✅ Common |
+| Self-hosting | ✅ Yes | ❌ No |
+
+---
+
+## 🚀 Future Ideas
+
+- Peer-to-peer chess mode (WebRTC)
+- Offline-first chess app
+- Local AI analysis (no cloud required)
+- Federated tournament system
+- Plugin system for custom variants
+
+---
+
+## 📦 Philosophy
+
+Playchess follows a simple idea:
+
+> “Chess should be free, private, and owned by the players — not the platform.”
+
+---
+
+## 🧩 Inspiration
+
+Inspired by open-source platforms like:
+- Lichess (free and community-driven model)
+- Stockfish (open chess engine ecosystem)
+- Peer-to-peer decentralized web projects
+
+---
+
+## 📜 License
+
+Recommended: **AGPL-3.0** or **MIT (for maximum adoption)**  
+Ensures openness and prevents closed forks.
+
+---
+
+## 🤝 Contributing
+
+- Fork the repo
+- Improve features or UI
+- Fix privacy/security issues
+- Add chess variants or tools
+- Submit pull requests
+
+---
+
+## 🧠 Final Note
+
+Playchess is not just a website — it's a philosophy:
+
+**Chess without surveillance. Chess without paywalls. Chess without compromise.**
