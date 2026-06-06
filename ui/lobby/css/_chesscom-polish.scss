@@ -1,0 +1,241 @@
+// chess.com-style polish for the homepage lobby
+
+// Pairing grid: rounded cards, green hover, solid-green active
+.lpools {
+  gap: 12px !important;
+}
+
+.lpool {
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background: $c-bg-low;
+  @include transition(all, 0.12s);
+
+  &:hover {
+    background: $m-primary--fade-75 !important;
+    color: $c-font-clear;
+    border-color: $c-primary;
+    transform: translateY(-2px);
+  }
+
+  &.active {
+    background: $c-primary !important;
+    color: $c-over;
+    border-color: $c-primary;
+  }
+}
+
+// Action buttons: chess.com pill buttons; the "Create a game" is the big green Play CTA
+.lobby__start {
+  gap: 12px;
+
+  &__button {
+    border-radius: 12px;
+    font-weight: 700;
+    height: 3.5em;
+    justify-content: center;
+    letter-spacing: 0.01em;
+
+    // primary green "Play" button
+    &--hook {
+      background: $c-primary !important;
+      color: $c-over !important;
+      border: none !important;
+      box-shadow: 0 4px 0 rgba(20, 80, 160, 0.9);
+
+      &::before {
+        color: $c-over !important;
+      }
+
+      &:hover:not(.disabled) {
+        filter: brightness(1.08);
+        color: #fff !important;
+
+        &::before {
+          color: #fff !important;
+        }
+      }
+
+      &:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 rgba(20, 80, 160, 0.9);
+      }
+    }
+  }
+}
+
+// soften homepage cards/boxes toward chess.com's rounded panels
+.lobby__app,
+.lobby__tv,
+.lobby__puzzle,
+.lobby__box,
+.lobby__support a {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+// chess.com-style logged-out hero: switch the lobby to a clean vertical flow
+// with the hero on top, so we don't fight the responsive grid.
+.lobby:has(> .cc-hero) {
+  display: flex;
+  flex-direction: column;
+  gap: $block-gap;
+
+  // hide the live-games / tournament spotlights list for logged-out visitors
+  .lobby__side {
+    display: none;
+  }
+}
+
+.cc-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2.5rem, 8vw, 6rem) 1rem;
+  background: linear-gradient(120deg, $m-bg-low_bg-page--mix-60, $c-bg-page);
+  border-radius: 14px;
+  text-align: center;
+
+  &__board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: min(46vw, 420px);
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  }
+
+  .cc-sq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: min(5vw, 44px);
+    line-height: 1;
+  }
+
+  .cc-sq--l {
+    background: #eeeed2;
+  }
+
+  .cc-sq--d {
+    background: #769656;
+  }
+
+  .cc-pc--w {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  }
+
+  .cc-pc--b {
+    color: #2b2926;
+  }
+
+  &__cta {
+    max-width: 560px;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+    color: $c-font-clear;
+  }
+
+  &__sub {
+    color: $c-font-dim;
+    font-size: 1.15rem;
+    margin: 0.7rem 0 1.5rem;
+  }
+
+  &__btn.button {
+    display: inline-block;
+    background: $c-primary;
+    color: $c-over;
+    font-size: 1.3rem;
+    font-weight: 800;
+    padding: 0.85rem 2.6rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 0 rgba(20, 80, 160, 0.9);
+    text-transform: none;
+
+    &:hover {
+      filter: brightness(1.08);
+      color: #fff;
+    }
+
+    &:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(20, 80, 160, 0.9);
+    }
+  }
+}
+
+// ============================================================================
+// PlayChess identity: make the homepage clearly NOT the Lichess lobby.
+// ============================================================================
+
+// --- logged-in welcome band (full-width, sits above the dashboard grid) ---
+.lobby__welcome {
+  grid-area: welcome;
+  border-radius: 16px;
+  padding: clamp(1.1rem, 2.6vw, 2rem) clamp(1.3rem, 3vw, 2.6rem);
+  background:
+    radial-gradient(130% 200% at 0% 0%, rgba(43, 140, 255, 0.38), transparent 58%),
+    linear-gradient(120deg, $c-bg-low, $c-bg);
+  border: 1px solid rgba(43, 140, 255, 0.28);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.65);
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: $c-font-clear;
+
+    b {
+      background-image: linear-gradient(120deg, hsl(212, 95%, 64%), hsl(190, 95%, 56%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  &__sub {
+    margin: 0.35rem 0 0;
+    color: $c-font-dim;
+    font-size: 1.05rem;
+  }
+}
+
+// --- pairing tabs: segmented pill control instead of Lichess's underline ---
+.lobby .tabs-horiz {
+  background: $c-bg-low;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  align-items: stretch;
+
+  button {
+    border: none !important;
+    border-radius: 9px;
+    padding: 0.55em 0.4em;
+    font-weight: 600;
+    color: $c-font-dim;
+
+    &:hover {
+      background: $m-primary--fade-85;
+      color: $c-font;
+    }
+
+    &.active {
+      background: linear-gradient(120deg, hsl(212, 92%, 56%), hsl(199, 90%, 50%));
+      color: #fff;
+    }
+  }
+}

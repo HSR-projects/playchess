@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="emailConfirm_subject">Confirma tuum playchess.hsrprojects.org rationem, %s</string>
+  <string name="passwordReset_subject">Signum vestrum playchess.hsrprojects.org repone, %s</string>
+  <string name="welcome_subject">Bene advenisti ad playchess.hsrprojects.org, %s</string>
+</resources>

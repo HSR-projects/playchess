@@ -1,0 +1,117 @@
+// PlayChess "floating blue tiles" — site-wide polish layered on top of the
+// base theme. Loaded last in page/_lichess.scss so it applies to every page.
+
+// ---- page backdrop: deep navy-slate with a soft blue glow for depth ----
+body {
+  background-color: var(--c-bg-page);
+  background-image:
+    radial-gradient(1200px 600px at 18% -10%, rgba(43, 140, 255, 0.12), transparent 60%),
+    radial-gradient(1000px 700px at 100% 0%, rgba(43, 140, 255, 0.08), transparent 55%);
+  background-attachment: fixed;
+}
+
+// ---- the floating tile look ----
+// A reusable elevation treatment: rounded, faint cool border, layered shadow,
+// and a gentle lift + blue glow on hover.
+%pc-tile {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-clip: padding-box;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    border-color 0.14s ease;
+}
+
+%pc-tile-hover {
+  transform: translateY(-3px);
+  border-color: var(--c-primary);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 14px 30px -8px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(43, 140, 255, 0.25),
+    0 10px 28px -10px rgba(43, 140, 255, 0.45);
+}
+
+// Apply tile styling to the common panels across the app.
+.box,
+.lobby__app,
+.lobby__tv,
+.lobby__puzzle,
+.lobby__feed,
+.lobby__timeline,
+.lobby__nope,
+.lobby__support a,
+.lobby__about,
+.game__meta,
+.study__metadata,
+.streamer-list .streamer,
+.ulist .user-link,
+.tour__main,
+.tour__side,
+.swiss__main,
+.simul__main,
+.now-playing a,
+.team-show,
+.forum-post {
+  @extend %pc-tile;
+}
+
+// Hover lift only for clearly interactive / clickable tiles
+.lobby__puzzle:hover,
+.lobby__support a:hover,
+.streamer-list .streamer:hover,
+.ulist .user-link:hover,
+.now-playing a:hover {
+  @extend %pc-tile-hover;
+}
+
+// ---- left sidebar nav: turn each item into a pill tile ----
+@include mq-topnav-visible {
+  #topnav section > a {
+    margin: 2px 10px;
+    border-radius: 12px;
+    border-inline-start: none !important;
+    transition:
+      background 0.14s ease,
+      transform 0.12s ease;
+  }
+
+  #topnav section:hover > a,
+  #topnav section.active > a {
+    background: linear-gradient(
+      100deg,
+      rgba(43, 140, 255, 0.22),
+      rgba(43, 140, 255, 0.08)
+    );
+    transform: translateX(2px);
+  }
+}
+
+// ---- buttons: rounded, with a subtle raised feel ----
+.button {
+  border-radius: 10px;
+}
+
+.button-metal {
+  border-radius: 10px;
+}
+
+// ---- form inputs: rounder to match the tiles ----
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='search'],
+select,
+textarea,
+.form-control {
+  border-radius: 10px;
+}
+
+// ---- mini-boards / game tiles get the float treatment too ----
+.lobby__tv .mini-board,
+.game-row,
+.tour-spotlight {
+  border-radius: 12px;
+  overflow: hidden;
+}

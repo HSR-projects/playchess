@@ -1,0 +1,199 @@
+// chess.com-style global left sidebar navigation.
+// Gated to wide screens (mq-topnav-visible) so the mobile hamburger menu is untouched.
+
+$cc-sidebar-width: 220px;
+
+@include mq-topnav-visible {
+  #top {
+    position: fixed;
+    inset: 0 auto 0 0; // top/bottom 0, left 0
+    width: $cc-sidebar-width;
+    height: 100vh;
+    max-width: none;
+    margin: 0;
+    padding: 10px 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow: visible; // let hover submenus fly out past the rail
+    background: $c-bg-page;
+    border-inline-end: 1px solid $c-border;
+
+    // neutralise sticky-header scroll behaviour in sidebar mode
+    &.scrolled,
+    &.hide {
+      transform: none;
+      background-image: none;
+      border-color: $c-border;
+    }
+
+    &.hide #topnav,
+    &.hide .dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+
+  .site-title-nav {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    flex: 1 1 auto;
+    gap: 2px;
+  }
+
+  // logo + wordmark at the top of the rail
+  .site-title {
+    padding: 14px 18px 16px;
+    margin: 0 0 6px;
+    transform: none;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 27px;
+    border-bottom: 1px solid $c-border;
+
+    .site-icon {
+      display: block;
+      font-size: 30px;
+    }
+
+    .site-name {
+      display: block;
+
+      // brand tagline beneath the wordmark — reinforces the PlayChess identity
+      &::after {
+        content: 'Polished Open Source Chess Site';
+        display: block;
+        margin-top: 3px;
+        font-size: 0.42em;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+        color: $c-font-dim;
+        background: none;
+        -webkit-text-fill-color: $c-font-dim;
+      }
+    }
+  }
+
+  #topnav {
+    // assert the visible column layout, neutralising any hidden/drawer rules
+    display: flex !important;
+    flex-direction: column !important;
+    flex-flow: column nowrap !important;
+    position: static !important;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    max-width: none !important;
+    box-shadow: none;
+    background: none;
+    align-items: stretch;
+    overflow: visible;
+
+    section {
+      height: auto;
+      width: 100%;
+      flex: 0 0 auto;
+
+      > a {
+        height: auto;
+        width: 100%;
+        line-height: 1.25;
+        padding: 11px 18px;
+        display: flex !important;
+        align-items: center;
+        border-inline-start: 4px solid transparent;
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+        opacity: 1 !important;
+
+        // chess.com-style nav icon before each label
+        &::before {
+          font-family: 'lichess';
+          font-style: normal;
+          display: inline-block;
+          width: 1.5em;
+          margin-inline-end: 0.7em;
+          font-size: 1.25em;
+          text-align: center;
+          color: $c-primary;
+        }
+      }
+
+      // map each nav item to an icon by its href
+      > a[href='/']::before { content: $licon-Crown; }
+      > a[href='/training']::before { content: $licon-ArcheryTarget; }
+      > a[href='/learn']::before { content: $licon-GraduateCap; }
+      > a[href='/broadcast']::before { content: $licon-Eye; }
+      > a[href='/player']::before { content: $licon-Group; }
+      > a[href='/analysis']::before { content: $licon-Tools; }
+
+      .play {
+        display: inline !important;
+      }
+
+      &:hover > a {
+        background: $m-primary--fade-85;
+        color: $c-font-clear;
+      }
+    }
+
+    // submenus fly out to the right of the rail
+    &.hover section:hover div,
+    section:active div,
+    section.active div {
+      top: 0;
+      inset-inline-start: 100%;
+      inset-inline-end: auto;
+      border-radius: 0 6px 6px 0;
+      min-width: 12rem;
+    }
+  }
+
+  .site-title-nav__donate {
+    padding: 8px 18px;
+    max-width: none;
+  }
+
+  // search + user controls pinned to the bottom of the rail
+  .site-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-top: auto;
+    padding: 8px 10px;
+    gap: 8px;
+    position: relative; // anchor the settings/notification dropdowns
+
+    // dropdowns (settings, notifications, challenges) fly out to the right,
+    // bottom-aligned with the gear instead of dropping below a top bar
+    .dropdown {
+      top: auto;
+      bottom: 0;
+      inset-inline-start: calc(100% + 6px);
+      inset-inline-end: auto;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+  }
+
+  // push all page content to the right of the rail.
+  // margin (not padding) so the grid auto-shrinks its width and nothing overflows/clips.
+  #main-wrap {
+    margin-inline-start: $cc-sidebar-width;
+    margin-top: 0 !important;
+    width: calc(100vw - #{$cc-sidebar-width});
+    max-width: calc(100vw - #{$cc-sidebar-width});
+    min-width: 0;
+    overflow-x: clip; // never let a wide grid bleed off-screen / get cut
+  }
+
+  // let grid children shrink instead of forcing overflow
+  main,
+  .lobby {
+    min-width: 0;
+  }
+}

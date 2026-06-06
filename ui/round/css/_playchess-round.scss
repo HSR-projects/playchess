@@ -1,0 +1,64 @@
+// PlayChess in-game polish: give the clocks, move list and action buttons the
+// same floating-tile identity used across the rest of the site, so a live game
+// no longer reads as the default Lichess round screen. (Board/pieces unchanged.)
+
+@include mq-at-least-col2 {
+  // --- clocks become floating tiles; the running clock gets a blue glow ---
+  .rclock .time {
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 6px 16px -7px rgba(0, 0, 0, 0.55);
+    transition:
+      box-shadow 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .rclock.running .time,
+  .running .time {
+    border-color: $c-primary;
+    box-shadow:
+      0 0 0 1px rgba(43, 140, 255, 0.45),
+      0 8px 22px -8px rgba(43, 140, 255, 0.55);
+  }
+
+  // --- move list panel as a rounded tile ---
+  #{$rmoves-tag} {
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+  }
+
+  // current move highlight in the brand colour
+  #{$rmoves-tag} move.active {
+    background: linear-gradient(120deg, hsl(212, 92%, 56%), hsl(199, 90%, 50%)) !important;
+    color: #fff !important;
+    border-radius: 6px;
+  }
+}
+
+// --- action buttons (resign / draw / rematch / analysis…) as tile buttons ---
+.rcontrols {
+  .fbt {
+    border-radius: 9px;
+    transition:
+      background 0.12s ease,
+      color 0.12s ease,
+      transform 0.1s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  .ricons {
+    gap: 5px;
+  }
+
+  // the big confirmation / primary buttons get the brand fill
+  .fbt.strong,
+  .button.strong {
+    background: linear-gradient(120deg, hsl(212, 92%, 56%), hsl(199, 90%, 50%)) !important;
+    color: #fff !important;
+    border-radius: 10px;
+  }
+}

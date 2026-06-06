@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="emailConfirm_subject">Erősítsd meg a playchess.hsrprojects.org fiókod, %s</string>
+  <string name="emailConfirm_click" comment="emailConfirm_click&#10;&#10;Part of the confirmation email upon registering for a Lichess account.&#10;&#10;The unique reset link is presented just after this string.">Kattints a linkre a PlayChess fiókod megerősítéséhez:</string>
+  <string name="emailConfirm_justIgnore">Ha nem regisztráltál a PlayChess-re, nyugodtan figyelmen kívül hagyhatod ezt az üzenetet. A meg nem erősített fiókot és email címedet 48 órán belül nyom nélkül töröljük rendszerünkből.</string>
+  <string name="passwordReset_subject">%s a playchess.hsrprojects.org jelszavad helyreállítása</string>
+  <string name="passwordReset_intro">Kérelem érkezett a fiókod jelszavának megváltoztatására.</string>
+  <string name="passwordReset_clickOrIgnore">Amennyiben te kérvényezted ezt, kattints az alábbi linkre! Ha nem, hagyd figyelmen kívül ezt az emailt.</string>
+  <string name="emailChange_subject">Új e-mail cím megerősítése, %s</string>
+  <string name="emailChange_intro">Kérelem érkezett az e-mail címed megváltoztatására.</string>
+  <string name="emailChange_click">Erősítsd meg, hogy rendelkezel hozzáféréssel ehhez az emailhez, kérjük kattints az alábbi linkre:</string>
+  <string name="welcome_subject">Üdvözöl a playchess.hsrprojects.org, %s</string>
+  <string name="welcome_text">Sikeresen létrehoztad a https://playchess.hsrprojects.org fiókod.
+
+A profilodat itt találod: %1$s. Itt állíthatod be tetszésed szerint: %2$s.
+
+Jó szórakozást kívánunk, és mindig találd meg az utat az ellenfél királyához!</string>
+  <string name="logInToLichess">Bejelentkezés a playchess.hsrprojects.org-ra, %s</string>
+  <string name="common_orPaste">(Nem működik a kattintás? Próbáld beilleszteni a böngésződ címsorába!)</string>
+  <string name="common_note">Ez egy szolgálati e-mail, ami ezzel kapcsolatos: %s.</string>
+  <string name="common_contact">Itt léphetsz kapcsolatba velünk: %s.</string>
+</resources>

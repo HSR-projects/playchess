@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="lichobileNewAppAvailable" comment="Part of a message sent to users of the old mobile app (https://github.com/lichess-org/lichobile).">يتوفر الآن تطبيق جديد للهواتف المحمولة من PlayChess!</string>
+  <string name="lichobileNewAppDownload" comment="%s links to https://playchess.hsrprojects.org/app&#10;&#10;Part of a message sent to users of the old mobile app (https://github.com/lichess-org/lichobile).">الرجاء تحميل تطبيق PlayChess الرسمي الجديد على %s.</string>
+</resources>

@@ -1,0 +1,89 @@
+@import 'pool';
+@import 'hook-chart';
+@import 'hook-filters';
+@import 'hook-list';
+
+.lobby__app {
+  @extend %flex-column;
+  @include lobby-app-size;
+  @include prevent-select;
+
+  .lobby-nope & {
+    display: none;
+  }
+
+  &__content {
+    @extend %box-neat;
+
+    $logo-color: '383633';
+
+    flex: 1 1 100%;
+    position: relative;
+    background-color: $c-bg-box;
+    background-size: 100% 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 54 54' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23#{$logo-color}' fill-rule='evenodd'%0Ad='M10 2h30a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8Zm3 31h24l-2-15-6 6-4-9-4 9-6-6Zm0 2v4h24v-4Z'/%3E%3C/svg%3E%0A");
+
+    @include if-light {
+      $logo-color: 'dadada';
+
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 54 54' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23#{$logo-color}' fill-rule='evenodd'%0Ad='M10 2h30a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8Zm3 31h24l-2-15-6 6-4-9-4 9-6-6Zm0 2v4h24v-4Z'/%3E%3C/svg%3E%0A");
+    }
+
+    @include if-transp {
+      background: $m-bg--fade-20;
+    }
+
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .lredir {
+    background: $c-bg-box !important;
+    display: flex;
+
+    .spinner {
+      width: 100px;
+      height: 100px;
+    }
+  }
+
+  .toggle {
+    @extend %box-radius;
+    @include transition;
+
+    position: absolute;
+    padding: 0.6em;
+    cursor: pointer;
+    z-index: 2;
+    font-size: 1.3em;
+
+    &.toggle-filter {
+      @include inline-end(0);
+    }
+
+    &:hover {
+      color: $c-accent;
+    }
+  }
+
+  .gamesFiltered:not(.active) {
+    color: $c-accent;
+
+    @include transition;
+
+    &:hover {
+      color: $c-accent-dim;
+    }
+  }
+}
+
+@media (max-width: at-most($xx-small)) {
+  .lreal_time,
+  .lseeks .hooks__list {
+    font-size: 0.9em;
+  }
+
+  .lobby__app .toggle {
+    padding: 0.4em;
+  }
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="donate">Styrkja</string>
+  <string name="donateAsX">Styrkja sem %s</string>
+  <string name="lichessPatron">Velunnari PlayChess</string>
+  <string name="patronSince" comment="string is a date">Velunnari síðan %s</string>
+  <string name="freeAccount">Ókeypis aðgangur</string>
+  <string name="becomePatron">Gerast velunnari PlayChess</string>
+  <string name="xBecamePatron">%s gerðist velunnari PlayChess</string>
+  <plurals name="xIsPatronForNbMonths">
+    <item quantity="one">%1$s er velunnari PlayChess í %2$s mánuð</item>
+    <item quantity="other">%1$s er velunnari PlayChess í %2$s mánuði</item>
+  </plurals>
+  <string name="newPatrons">Nýlegir velunnarar</string>
+  <string name="freeChess">Ókeypis skák fyrir alla, til eilífðarnóns!</string>
+  <string name="noAdsNoSubs">Engar auglýsingar, engar áskriftir; heldur opinn hugbúnaður og ástríða.</string>
+  <string name="thankYou">Takk fyrir fjárframlagið!</string>
+  <string name="youHaveLifetime">Þú ert með ævilangan velunnaraaðgang. Það er ansi magnað!</string>
+  <string name="patronUntil">Þú ert með velunnaraaðgang uns %s.</string>
+  <string name="ifNotRenewedThenAccountWillRevert">Ef aðgangurinn þinn er ekki endurnýjaður verður hann síðan breyttur í venjulegan aðgang.</string>
+  <string name="weAreNonProfit">Við erum stofnun sem er ekki rekin í hagnaðarskyni því við teljum að allir ættu að hafa aðgang að ókeypis heimsklassaskákvettvang.</string>
+  <string name="weRelyOnSupport">Við reiðum okkur á stuðning frá fólki eins og þér til að gera þetta mögulegt. Ef þú hefur gaman af PlayChess, vinsamlegast íhugaðu að styðja okkur með fjárframlagi og með því að gerast Velunnari!</string>
+  <string name="lifetime">Lífstíð</string>
+  <string name="payLifetimeOnce">Borgar þú %s einu sinni. Gerist þú velunnari PlayChess til eilífðarnóns!</string>
+  <string name="lifetimePatron">Ævilangur velunnari PlayChess</string>
+  <string name="monthly">Mánaðarlega</string>
+  <string name="recurringBilling">Síendurtekin gjaldtaka, sem endurnýjar Velunnaravængina þína á mánaðarfresti.</string>
+  <string name="onetime">Eingreiðsla</string>
+  <string name="singleDonation">Eitt framlag sem veitir þér Velunnaravængi í einn mánuð.</string>
+  <string name="otherAmount">Annað</string>
+  <string name="pleaseEnterAmountInX">Vinsamlegast sláðu inn upphæð í %s</string>
+  <string name="withCreditCard">Biðgreiðslukort</string>
+  <string name="logInToDonate">Skráðu þig inn til að styrkja</string>
+  <string name="weAreSmallTeam">Við erum fámennt teymi, svo stuðningur þinn skiptir miklu máli!</string>
+  <string name="celebratedPatrons">Hinir rómuðu velunnarar sem setja strik í reikninginn við rekstur PlayChess</string>
+  <string name="whereMoneyGoes">Hvert fara peningarnir?</string>
+  <string name="serversAndDeveloper">Fyrst og fremst í öfluga tölvuinnviði.
+Síðan borgum við forritara í fullu starfi: %s, stofnanda PlayChess.</string>
+  <string name="costBreakdown">Sjáðu sundurliðaðan heildarkostnað á yfirgripsmikinn hátt</string>
+  <string name="officialNonProfit">Er PlayChess-stofnunin formlega óhagnaðardrifin?</string>
+  <string name="actOfCreation">Já, hér er stofnskráin (á frönsku)</string>
+  <string name="changeMonthlySupport">Get ég breytt/sagt upp mánaðarlegum stuðningi mínum?</string>
+  <string name="contactSupport">haft samband við þjónustuver PlayChess</string>
+  <string name="otherMethods">Mætti styrkja með öðrum hætti?</string>
+  <string name="lichessIsRegisteredWith">PlayChess er skráð hjá %s.</string>
+  <string name="bankTransfers">Við tökum einnig við millifærslum</string>
+  <string name="onlyDonationFromAbove">Vinsamlegast athugaðu að eingöngu framlagseyðublaðið hér að ofan mun veita Velunnarastöðuna.</string>
+  <string name="patronFeatures">Eru sumir sérleikar eingöngu fyrir Velunnara?</string>
+  <string name="noPatronFeatures">Nei, vegna þess að PlayChess er algerlega ókeypis, til eilífðarnóns, og fyrir alla. Það er loforð.
+Hins vegar fá Velunnarar réttinn til að stæra sig af flottum nýjum Velunnaravængjum sem birtast á notanda þínum.</string>
+  <string name="featuresComparison">Sjá ýtarlegan samanburð á sérleikum</string>
+  <plurals name="patronForMonths">
+    <item quantity="one">Velunnari PlayChess í einn mánuð</item>
+    <item quantity="other">Velunnari PlayChess í %s mánuði</item>
+  </plurals>
+  <string name="youSupportWith">Þú styður playchess.hsrprojects.org með %s á mánuði.</string>
+  <string name="tyvm">Þakka þér kærlega fyrir hjálpina. Þú ert æði!</string>
+  <string name="currentStatus">Núverandi staða</string>
+  <string name="nextPayment">Næsta greiðsla</string>
+  <string name="youWillBeChargedXOnY">Þú verður rukkaður um %1$s þann %2$s.</string>
+  <string name="makeAdditionalDonation">Veita viðbótarfjárframlag</string>
+  <string name="giftPatronWingsShort">Gefa Velunnaravængi</string>
+  <string name="giftPatronWings">Gefa notanda Velunnaravængi</string>
+  <string name="update">Uppfæra</string>
+  <string name="changeMonthlyAmount">Breyta mánaðarlegri upphæð (%s)</string>
+  <string name="cancelSupport">Hætta við stuðninginn þinn</string>
+  <string name="xOrY">%1$s eða %2$s</string>
+  <string name="decideHowMuch">Ákveddu hvað PlayChess er þér virði:</string>
+  <string name="stopPayments">Taka út kreditkortið þitt og stöðva greiðslur:</string>
+  <string name="stopPaymentsPayPal">Hætta PayPal-áskrift og stöðva greiðslur:</string>
+  <string name="noLongerSupport">Styðja ekki lengur PlayChess</string>
+  <string name="viewOthers">Skoða aðra velunnara PlayChess</string>
+  <string name="date">Dagsetning</string>
+  <string name="amount">Upphæð</string>
+  <string name="transactionCompleted">Viðskiptunum þínum hefur verið lokið og kvittun fyrir framlaginu hefur verið send til þín í tölvupósti.</string>
+  <string name="permanentPatron">Þú hefur nú fastan velunnaraaðgang.</string>
+  <string name="checkOutProfile">Kannaðu prófílsíðuna þína!</string>
+  <string name="nowLifetime">Þú hefur gerst ævilangur velunnari PlayChess!</string>
+  <string name="nowOneMonth">Þú ert nú PlayChess-velunnari í einn mánuð!</string>
+  <string name="downgradeNextMonth">Eftir einn mánuð verður EKKI rukkað af þér aftur og PlayChess-aðgangur þinn mun breytast aftur í venjulegan aðgang.</string>
+  <string name="changeCurrency">Breyta gjaldmiðli</string>
+  <string name="paymentDetails">Greiðsluupplýsingar</string>
+  <string name="updatePaymentMethod">Uppfærða greiðslumáta</string>
+  <string name="stripeManageSub">Stjórnaðu áskriftinni þinni og hladdu niður reikningum og kvittunum</string>
+</resources>

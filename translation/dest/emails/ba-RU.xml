@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="emailConfirm_subject">%s, зинһар, playchess.hsrprojects.org иҫәп яҙмағыҙҙы раҫлағыҙ</string>
+  <string name="welcome_subject">playchess.hsrprojects.org-ҡа рәхим итегеҙ, %s</string>
+  <string name="logInToLichess">playchess.hsrprojects.org-ҡа кереү, %s</string>
+</resources>
